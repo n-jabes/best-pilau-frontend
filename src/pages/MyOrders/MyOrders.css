@@ -24,8 +24,14 @@
   width: 50px;
 }
 
-.my-orders-order p span {
+.my-orders-order p .tomato-span {
   color: tomato;
+}
+.my-orders-order p .orange-span {
+  color: rgb(0, 81, 255);
+}
+.my-orders-order p .green-span {
+  color: rgb(51, 197, 75);
 }
 
 .my-orders-order p b {
