@@ -3,8 +3,10 @@ import './LoginPopup.css';
 import { assets } from '../../assets/assets';
 import { StoreContext } from '../../context/StoreContext';
 import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const LoginPopup = ({ setShowLogin }) => {
+  const navigate = useNavigate();
   const { url, setToken } = useContext(StoreContext);
   const [currentState, setCurrentState] = useState('Login');
   const [data, setData] = useState({
@@ -35,6 +37,11 @@ const LoginPopup = ({ setShowLogin }) => {
       setToken(response.data.token);
       localStorage.setItem('token', response.data.token);
       setShowLogin(false);
+      if (response.data.role === 'admin') {
+        navigate('/dashboard');
+      } else {
+        navigate('/');
+      }
     } else {
       alert(response.data.message);
     }

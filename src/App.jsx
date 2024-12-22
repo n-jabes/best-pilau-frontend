@@ -42,37 +42,39 @@ const App = () => {
             </div>
           </>
         ) : (
-          <div className="app">
-            <Navbar showLogin={showLogin} setShowLogin={setShowLogin} />
+          <>
+            <div className="app">
+              <Navbar showLogin={showLogin} setShowLogin={setShowLogin} />
 
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route
-                path="/cart"
-                element={
-                  <Cart showLogin={showLogin} setShowLogin={setShowLogin} />
-                }
-              />
-              <Route
-                path="/order"
-                element={
-                  <PrivateRoute requiredRole="client">
-                    <PlaceOrder />
-                  </PrivateRoute>
-                }
-              />
-              <Route path="/verify" element={<Verify />} />
-              <Route
-                path="/myorders"
-                element={
-                  <PrivateRoute requiredRole="client">
-                    <MyOrders />
-                  </PrivateRoute>
-                }
-              />
-            </Routes>
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route
+                  path="/cart"
+                  element={
+                    <Cart showLogin={showLogin} setShowLogin={setShowLogin} />
+                  }
+                />
+                <Route
+                  path="/order"
+                  element={
+                    <PrivateRoute requiredRole="client">
+                      <PlaceOrder />
+                    </PrivateRoute>
+                  }
+                />
+                <Route path="/verify" element={<Verify />} />
+                <Route
+                  path="/myorders"
+                  element={
+                    <PrivateRoute requiredRole="client">
+                      <MyOrders />
+                    </PrivateRoute>
+                  }
+                />
+              </Routes>
+            </div>
             <Footer />
-          </div>
+          </>
         )}
       </>
     </>

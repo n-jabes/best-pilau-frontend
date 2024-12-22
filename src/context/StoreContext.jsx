@@ -91,6 +91,7 @@ const StoreContextProvider = (props) => {
     token,
     setToken,
     userRole,
+    setUserRole,
   };
 
   return (
