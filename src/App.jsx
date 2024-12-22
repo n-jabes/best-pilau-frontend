@@ -26,16 +26,21 @@ const App = () => {
           <Route
             path="/order"
             element={
-              <PrivateRoute requiredRole="client">
+              <PrivateRoute requiredRole={"client"}>
                 <PlaceOrder />
               </PrivateRoute>
             }
           />
 
           <Route path="/verify" element={<Verify />} />
-          <Route path="/myorders" element={<PrivateRoute requiredRole='client'>
+          <Route
+            path="/myorders"
+            element={
+              <PrivateRoute requiredRole={"client"}>
                 <MyOrders />
-              </PrivateRoute>} />
+              </PrivateRoute>
+            }
+          />
         </Routes>
       </div>
       <Footer />

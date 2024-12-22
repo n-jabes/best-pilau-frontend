@@ -63,20 +63,20 @@ const StoreContextProvider = (props) => {
     setCartItems(response.data.cartData);
   };
 
-  useEffect(() => {
-    async function loadData() {
-      await fetchFoodList();
-      if (localStorage.getItem('token')) {
-        const storedToken = localStorage.getItem('token');
-        setToken(storedToken);
-        const response = await axios.get(`${url}/api/user/role`, {
-          headers: { token: storedToken },
-        });
-        setUserRole(response.data.role);
-        await loadCartData(storedToken);
-      }
+  const loadData = async () => {
+    await fetchFoodList();
+    if (localStorage.getItem('token')) {
+      const storedToken = localStorage.getItem('token');
+      setToken(storedToken);
+      const response = await axios.get(`${url}/api/user/role`, {
+        headers: { token: storedToken },
+      });
+      setUserRole(response.data.role);
+      await loadCartData(storedToken);
     }
+  };
 
+  useEffect(() => {
     loadData();
   }, []);
 
