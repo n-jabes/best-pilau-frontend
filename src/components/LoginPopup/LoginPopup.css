@@ -84,8 +84,29 @@
   font-size: 13px;
 }
 
-.login-popup p span{
-    color: tomato;
-    font-weight: 500;
-    cursor: pointer;
+.login-popup p span {
+  color: tomato;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.login-loader {
+  /* background-color: green; */
+  border: 3px solid rgb(255, 220, 210);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  border-top: 3px solid rgb(136, 136, 136);
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }

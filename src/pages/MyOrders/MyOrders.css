@@ -2,6 +2,12 @@
   margin: 50px 0px;
 }
 
+.my-orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .my-orders .container {
   display: flex;
   flex-direction: column;
@@ -9,6 +15,7 @@
   margin-top: 30px;
 }
 
+/* Updated styles for order items */
 .my-orders-order {
   display: grid;
   grid-template-columns: 0.5fr 2fr 1fr 1fr 2fr 1fr;
@@ -48,6 +55,60 @@
   color: #454545;
 }
 
+/* Styles for the status select dropdown */
+.my-orders-order select {
+  width: max(10vw, 150px);
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  outline: none;
+  font-size: 14px;
+}
+
+/* Dynamic background and border colors for status options */
+.my-orders-order .tomato-select {
+  background: #ffe8e4;
+  border: 1px solid tomato;
+}
+.my-orders-order .orange-select {
+  background: rgba(0, 81, 255, 0.2);
+  border: 1px solid rgb(0, 81, 255);
+}
+.my-orders-order .green-select {
+  background: rgba(32, 233, 65, 0.253);
+  border: 1px solid rgb(12, 158, 36);
+}
+
+/* Loader styling for status update */
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 4px solid rgba(255, 99, 71, 0.3); /* Light tomato color */
+  border-top: 4px solid tomato; /* Tomato color */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto; /* Center in place of the select */
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* No results message styling */
+.no-results {
+  width: 70vw;
+  text-align: center;
+  color: #666; /* Adjust this color to fit your theme */
+  font-size: 1.2em;
+  margin-top: 20px;
+}
+
+/* Media queries for responsiveness */
 @media (max-width: 900px) {
   .my-orders-order {
     grid-template-columns: 1fr 2fr 1fr;
@@ -57,5 +118,44 @@
 
   .my-orders-order button {
     font-size: 10px;
+  }
+
+  .my-orders-order select {
+    width: max(8vw, 120px);
+    padding: 8px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 500px) {
+  .my-orders {
+    margin: 20px 0px;
+  }
+
+  .my-orders-header {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .my-orders-order {
+    grid-template-columns: 1fr;
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .my-orders-order select {
+    font-size: 10px;
+    padding: 5px;
+    width: 100px;
+  }
+
+  .my-orders-order button {
+    font-size: 9px;
+    padding: 8px 0px;
+  }
+
+  .no-results {
+    font-size: 1em;
   }
 }

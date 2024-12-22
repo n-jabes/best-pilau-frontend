@@ -14,6 +14,7 @@ const LoginPopup = ({ setShowLogin }) => {
     email: '',
     password: '',
   });
+  const [loading, setLoading] = useState(false); // New loading state for login
 
   const onChangeHandler = (event) => {
     const name = event.target.name;
@@ -24,6 +25,7 @@ const LoginPopup = ({ setShowLogin }) => {
 
   const onLogin = async (event) => {
     event.preventDefault();
+    setLoading(true); // Set loading to true
     let newUrl = url;
     if (currentState === 'Login') {
       newUrl += '/api/user/login';
@@ -31,19 +33,25 @@ const LoginPopup = ({ setShowLogin }) => {
       newUrl += '/api/user/register';
     }
 
-    const response = await axios.post(newUrl, data);
+    try {
+      const response = await axios.post(newUrl, data);
 
-    if (response.data.success) {
-      setToken(response.data.token);
-      localStorage.setItem('token', response.data.token);
-      setShowLogin(false);
-      if (response.data.role === 'admin') {
-        navigate('/dashboard');
+      if (response.data.success) {
+        setToken(response.data.token);
+        localStorage.setItem('token', response.data.token);
+        setShowLogin(false);
+        if (response.data.role === 'admin') {
+          navigate('/dashboard');
+        } else {
+          navigate('/');
+        }
       } else {
-        navigate('/');
+        alert(response.data.message);
       }
-    } else {
-      alert(response.data.message);
+    } catch (error) {
+      alert('An error occurred. Please try again.');
+    } finally {
+      setLoading(false); // Set loading to false after the API call
     }
   };
 
@@ -59,9 +67,7 @@ const LoginPopup = ({ setShowLogin }) => {
           />
         </div>
         <div className="login-popup-inputs">
-          {currentState === 'Login' ? (
-            <></>
-          ) : (
+          {currentState === 'Login' ? null : (
             <input
               name="name"
               onChange={onChangeHandler}
@@ -95,8 +101,8 @@ const LoginPopup = ({ setShowLogin }) => {
           <p>By continuing, I agree to the terms of use & privacy policy.</p>
         </div>
 
-        <button type="submit">
-          {currentState === 'Sign Up' ? 'Create account' : 'Login'}
+        <button type="submit" disabled={loading}>
+          {loading ? <span className="login-loader"></span> : currentState === 'Sign Up' ? 'Create account' : 'Login'}
         </button>
 
         {currentState === 'Login' ? (
