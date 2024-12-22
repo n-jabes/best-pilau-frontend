@@ -2,6 +2,98 @@
   padding: 10px 30px;
 }
 
+.filter-section {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filter-section-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle-filter-btn {
+  padding: 10px 15px;
+  background-color: #505050;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-controls .filter-icon {
+  cursor: pointer;
+  color: #505050;
+}
+
+.status-filter {
+  position: relative;
+}
+
+.status-filter-dropdown {
+  position: absolute;
+  display: none;
+  right: 0;
+  z-index: 1;
+}
+
+.status-filter .status-filter-icon {
+  font-size: 24px;
+  color: #505050;
+  cursor: pointer;
+}
+
+.status-filter:hover .status-filter-dropdown {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background-color: #fff2ef;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid tomato;
+  outline: 2px solid white;
+  list-style: none;
+}
+
+.status-filter-dropdown li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 12px;
+  padding-bottom: 10px;
+}
+
+.status-filter-dropdown li:hover {
+  color: tomato;
+}
+
+.filter-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  width: 250px;
+  outline: none;
+}
+
+.reset-btn {
+  padding: 10px 15px;
+  background-color: tomato;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
 .orders .order-list .order-item {
   display: grid;
   grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
@@ -12,6 +104,28 @@
   margin: 30px 0px;
   font-size: 14px;
   color: #505050;
+}
+
+/* Existing styles for order items, loaders, and responsiveness here */
+
+.orders .order-list .order-item {
+  display: grid;
+  grid-template-columns: 0.5fr 2fr 1fr 1fr 1fr;
+  align-items: start;
+  gap: 30px;
+  border: 1px solid tomato;
+  padding: 20px;
+  margin: 30px 0px;
+  font-size: 14px;
+  color: #505050;
+}
+
+.no-results {
+  width: 70vw;
+  text-align: center;
+  color: #666; /* Adjust this color to fit your theme */
+  font-size: 1.2em;
+  margin-top: 20px;
 }
 
 .order-item-food,
@@ -48,9 +162,43 @@
   border: 1px solid rgb(12, 158, 36);
 }
 
+.loader {
+  width: 20px;
+  height: 20px;
+  border: 4px solid rgba(255, 99, 71, 0.3); /* Light tomato color */
+  border-top: 4px solid tomato; /* Tomato color */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: auto; /* Center in place of the select */
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
 @media (max-width: 700px) {
   .orders {
     padding: 20px;
+  }
+
+  .filter-section-inline {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 10px;
+  }
+
+  .status-filter-dropdown {
+    right: -70px;
+  }
+
+  .filter-input {
+    width: 200px;
   }
 
   .orders .order-list .order-item {
@@ -74,6 +222,9 @@
 @media (max-width: 500px) {
   .orders {
     padding: 20px 5px;
+  }
+  .filter-input {
+    width: 150px;
   }
   .orders .order-list .order-item {
     padding: 10px;

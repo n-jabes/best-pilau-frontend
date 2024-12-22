@@ -8,7 +8,7 @@ const Sidebar = () => {
     <div className="sidebar">
       <div className="sidebar-options">
         <NavLink to='/dashboard' className="sidebar-option">
-          <img src={assets.add_icon} alt="" />
+          <img src={assets.dashboard_icon} alt="" />
           <p>Dashboard</p>
         </NavLink>
         <NavLink to='/add' className="sidebar-option">
@@ -16,8 +16,8 @@ const Sidebar = () => {
           <p>Add Items</p>
         </NavLink>
         <NavLink to='/list' className="sidebar-option">
-          <img src={assets.order_icon} alt="" />
-          <p>List Items</p>
+          <img src={assets.menu_icon} alt="" />
+          <p>Our Menu</p>
         </NavLink>
         <NavLink to='/orders' className="sidebar-option">
           <img src={assets.order_icon} alt="" />

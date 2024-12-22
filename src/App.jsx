@@ -16,6 +16,7 @@ import Orders from './pages/Orders/Orders';
 import { ToastContainer } from 'react-toastify';
 import Sidebar from './components/Sidebar/Sidebar';
 import AdminNavbar from './components/AdminNavbar/AdminNavbar';
+import Dashboard from './pages/Dashboard/Dashboard';
 
 const App = () => {
   const url = 'https://best-pilau-backend.onrender.com'; // Backend URL for admin routes
@@ -34,7 +35,7 @@ const App = () => {
             <div className="app-content">
               <Sidebar />
               <Routes>
-                <Route path="/dashboard" element={<Add url={url} />} />
+                <Route path="/dashboard" element={<Dashboard url={url} />} />
                 <Route path="/add" element={<Add url={url} />} />
                 <Route path="/list" element={<List url={url} />} />
                 <Route path="/orders" element={<Orders url={url} />} />

@@ -56,14 +56,16 @@ import cross_icon from './cross_icon.png';
 import selector_icon from './selector_icon.png';
 import rating_starts from './rating_starts.png';
 import profile_icon from './profile_icon.png';
+import profile_image from './profile_image.png';
 import bag_icon from './bag_icon.png';
 import logout_icon from './logout_icon.png';
 import parcel_icon from './parcel_icon.png';
 import admin_logo from './admin_logo.png';
 import add_icon from './add_icon.png';
+import menu_icon from './menu_icon.png';
 import order_icon from './order_icon.png';
-import upload_area from './upload_area.png'
-
+import upload_area from './upload_area.png';
+import dashboard_icon from './dashboard_icon.png';
 
 export const assets = {
   logo,
@@ -88,7 +90,10 @@ export const assets = {
   admin_logo,
   add_icon,
   order_icon,
-  upload_area
+  upload_area,
+  dashboard_icon,
+  profile_image,
+  menu_icon
 };
 
 export const menu_list = [

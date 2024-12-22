@@ -17,13 +17,12 @@ const AdminNavbar = () => {
   return (
     <div className="admin-navbar">
       <img className="logo" src={assets.admin_logo} alt="" />
-      <img className="profile" src={assets.profile_icon} alt="" />
       <div className="navbar-profile">
-        <img src={assets.profile_icon} alt="" />
+        <img src={assets.profile_image} alt="" />
         <ul className="navbar-profile-dropdown">
-          <li onClick={() => navigate('/myorders')}>
+          <li>
             <img src={assets.bag_icon} alt="" />
-            <p>Orders</p>
+            <p>Profile</p>
           </li>
           <hr />
           <li onClick={logout}>
