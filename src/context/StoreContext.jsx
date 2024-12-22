@@ -8,6 +8,7 @@ const StoreContextProvider = (props) => {
   const url = 'http://localhost:4000';
   const [token, setToken] = useState('');
   const [food_list, setFoodList] = useState([]);
+  const [userRole, setUserRole] = useState('');
 
   const addToCart = async (itemId) => {
     if (!cartItems[itemId]) {
@@ -66,8 +67,13 @@ const StoreContextProvider = (props) => {
     async function loadData() {
       await fetchFoodList();
       if (localStorage.getItem('token')) {
-        setToken(localStorage.getItem('token'));
-        await loadCartData(localStorage.getItem('token'));
+        const storedToken = localStorage.getItem('token');
+        setToken(storedToken);
+        const response = await axios.get(`${url}/api/user/role`, {
+          headers: { token: storedToken },
+        });
+        setUserRole(response.data.role);
+        await loadCartData(storedToken);
       }
     }
 
@@ -84,6 +90,7 @@ const StoreContextProvider = (props) => {
     url,
     token,
     setToken,
+    userRole,
   };
 
   return (

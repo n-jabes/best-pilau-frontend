@@ -3,14 +3,22 @@ import './Cart.css';
 import { StoreContext } from '../../context/StoreContext';
 import { useNavigate } from 'react-router-dom';
 
-const Cart = () => {
-  const { cartItems, food_list, removeFromCart, getTotalCartAmount, url } =
-    useContext(StoreContext);
+const Cart = ({ showLogin, setShowLogin }) => {
+  const {
+    cartItems,
+    food_list,
+    removeFromCart,
+    getTotalCartAmount,
+    url,
+    token,
+  } = useContext(StoreContext);
 
   const navigate = useNavigate();
   const proceedToCheckout = () => {
     if (getTotalCartAmount() === 0) {
       alert('Your cart is empty! Please add items to cart.');
+    } else if (!token) {
+      setShowLogin(!showLogin);
     } else {
       navigate('/order');
     }
