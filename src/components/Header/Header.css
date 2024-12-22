@@ -29,7 +29,7 @@
   font-size: 1vw;
 }
 
-.header-contents button {
+.header-contents .button {
   border: none;
   color: #747474;
   font-weight: 500;
@@ -37,6 +37,12 @@
   background-color: #fff;
   font-size: max(1vw, 13px);
   border-radius: 50px;
+  cursor: pointer;
+}
+.header-contents .button:hover {
+  background-color: #ffffffe3;
+  color: #646464;
+
 }
 
 @media (max-width: 1050px) {

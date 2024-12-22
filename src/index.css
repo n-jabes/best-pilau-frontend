@@ -50,3 +50,20 @@ hr {
     opacity: 1;
   }
 }
+
+/* Scrollbar track */
+::-webkit-scrollbar-track {
+  background: rgba(64, 68, 73, 0.2); /* Lighter tomato color */
+  border-radius: 10px; /* Rounded edges */
+}
+
+/* Scrollbar thumb */
+::-webkit-scrollbar-thumb {
+  background: rgb(250, 137, 117); /* Tomato color */
+  border-radius: 10px; /* Rounded edges */
+}
+
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 10px; /* Set width */
+}
