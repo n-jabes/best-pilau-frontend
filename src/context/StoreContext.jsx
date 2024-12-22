@@ -78,7 +78,7 @@ const StoreContextProvider = (props) => {
 
   useEffect(() => {
     loadData();
-  }, []);
+  }, [localStorage.getItem('token')]);
 
   const contextValue = {
     food_list,

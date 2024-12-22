@@ -13,6 +13,7 @@ const PrivateRoute = ({ children, requiredRole }) => {
 
   // Check if the user has the required role (if specified)
   if (requiredRole && userRole !== requiredRole) {
+    console.log('Wrong role: ', userRole);
     return <Navigate to="/" />;
   }
 
