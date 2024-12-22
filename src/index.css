@@ -6,10 +6,11 @@
   box-sizing: border-box;
   font-family: outfit;
   scroll-behavior: smooth;
-  /* overflow: hidden; */
 }
+
 body {
   min-height: 100vh;
+  background-color: #fcfcfc;
 }
 
 a {
@@ -20,6 +21,25 @@ a {
 .app {
   width: 80%;
   margin: auto;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background-color: #a9a9a9;
+}
+
+.app-content {
+  display: flex;
+  width: 98.5vw;
+  /* background: green; */
+  /* overflow: hidden; */
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 @keyframes fadeIn {

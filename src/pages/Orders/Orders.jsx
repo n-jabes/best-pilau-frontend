@@ -1,14 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import './Orders.css';
 import { toast } from 'react-toastify';
 import axios from 'axios';
 import { assets } from '../../assets/assets';
+import { StoreContext } from '../../context/StoreContext';
 
 const Orders = ({ url }) => {
   const [orders, setOrders] = useState([]);
+  const { token } = useContext(StoreContext);
 
   const fetchAllOrders = async () => {
-    const response = await axios.get(url + '/api/order/list');
+    const response = await axios.get(
+      url + '/api/order/list',
+      { headers: { token } }
+    );
     if (response.data.success) {
       setOrders(response.data.data);
     } else {
@@ -24,7 +29,7 @@ const Orders = ({ url }) => {
     const response = await axios.post(`${url}/api/order/status`, {
       orderId,
       status: event.target.value,
-    });
+    }, {headers: {token}});
 
     if (response.data.success) {
       await fetchAllOrders();

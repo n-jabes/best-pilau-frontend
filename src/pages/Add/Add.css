@@ -51,3 +51,10 @@
 .add .flex-col button:hover {
   background-color: rgba(0, 0, 0, 0.897);
 }
+
+
+@media (max-width: 500px) {
+  .add {
+    margin-left: 5px;
+  }
+}
