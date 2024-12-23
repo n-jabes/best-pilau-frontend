@@ -154,19 +154,19 @@ const Orders = ({ url }) => {
                 <div className="order-item-address">
                   <p>{order.address.street + ', '}</p>
                   <p>
-                    {order.address.city +
+                    {order.address?.city +
                       ', ' +
-                      order.address.state +
+                      order.address?.state +
                       ', ' +
-                      order.address.country +
+                      order.address?.country +
                       ', ' +
-                      order.address.zipcode}
+                      order.address?.zipcode}
                   </p>
                 </div>
-                <p className="order-item-phone">{order.address.phone}</p>
+                <p className="order-item-phone">{order.address?.phone}</p>
               </div>
               <p>Items: {order.items.length}</p>
-              <p>${order.amount}</p>
+              <p>RWF {order.amount}</p>
               {loadingOrderId === order._id ? (
                 <div className="loader" />
               ) : (

@@ -3,7 +3,7 @@ import './List.css';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 
-const List = ({url}) => {
+const List = ({ url }) => {
   const [list, setList] = useState([]);
 
   const fetchList = async () => {
@@ -20,10 +20,10 @@ const List = ({url}) => {
     const response = await axios.post(`${url}/api/food/remove`, { id: foodId });
     await fetchList();
 
-    if(response.data.success){
-      toast.success(response.data.message)
-    }else{
-      toast.error('Failed to delete food')
+    if (response.data.success) {
+      toast.success(response.data.message);
+    } else {
+      toast.error('Failed to delete food');
     }
   };
 
@@ -48,7 +48,10 @@ const List = ({url}) => {
               <img src={`${url}/images/` + item.image} alt="" />
               <p>{item.name}</p>
               <p>{item.category}</p>
-              <p>${item.price}</p>
+              <p>
+                RWF
+                <span style={{ paddingLeft: 5 }}>{item.price}</span>
+              </p>
               <p onClick={() => removeFood(item._id)} className="cursor">
                 x
               </p>

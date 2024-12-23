@@ -1,18 +1,20 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import './Add.css';
 import { assets } from '../../assets/assets';
-import axios from 'axios'
+import axios from 'axios';
 import { toast } from 'react-toastify';
+import { StoreContext } from '../../context/StoreContext';
 
-
-const Add = ({url}) => {
-
+const Add = ({ url }) => {
+  const { token } = useContext(StoreContext);
   const [image, setImage] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
   const [data, setData] = useState({
     name: '',
     description: '',
     price: '',
-    category: 'Salad',
+    category: 'Pilau',
   });
 
   const onChangeHandler = (event) => {
@@ -22,29 +24,46 @@ const Add = ({url}) => {
     setData((data) => ({ ...data, [name]: value }));
   };
 
-  const onSubmitHandler = async (e) =>{
-    e.preventDefault()
-    const formData = new FormData();
-    formData.append('name', data.name)
-    formData.append('description', data.description)
-    formData.append('price', Number(data.price))
-    formData.append('category', data.category)
-    formData.append('image', image)
+  const onSubmitHandler = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError('');
 
-    const response = await axios.post(`${url}/api/food/add`, formData);
-    if(response.data.success){
-      setData({
-        name: '',
-        description: '',
-        price: '',
-        category: 'Salad',
-      })
-      setImage(false)
-      toast.success(response.data.message)
-    }else{
-      toast.error(response.data.message)
+    const formData = new FormData();
+    formData.append('name', data.name);
+    formData.append('description', data.description);
+    formData.append('price', Number(data.price));
+    formData.append('category', data.category);
+    formData.append('image', image);
+
+    if (!image) {
+      setError(`Image field is required!`);
     }
-  }
+
+    try {
+      const response = await axios.post(`${url}/api/food/add`, formData, {
+        headers: { token },
+      });
+
+      if (response.data.success) {
+        setData({
+          name: '',
+          description: '',
+          price: '',
+          category: 'Salad',
+        });
+        setImage(false);
+        toast.success(response.data.message);
+      } else {
+        toast.error(response.data.message);
+        setError(response.data.message);
+      }
+    } catch (err) {
+      setError('An error occurred while adding the product. Please try again.');
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="add">
@@ -61,7 +80,8 @@ const Add = ({url}) => {
             onChange={(e) => setImage(e.target.files[0])}
             type="file"
             id="image"
-            hidden
+            className="file-input"
+            // hidden
             required
           />
         </div>
@@ -73,6 +93,7 @@ const Add = ({url}) => {
             type="text"
             name="name"
             placeholder="Type here"
+            required
           />
         </div>
         <div className="add-product-description flex-col">
@@ -89,7 +110,12 @@ const Add = ({url}) => {
         <div className="add-category-price">
           <div className="add-category flex-col">
             <p>Product category</p>
-            <select onChange={onChangeHandler} name="category">
+            <select
+              onChange={onChangeHandler}
+              value={data.category}
+              name="category"
+            >
+              <option value="Pilau">Pilau</option>
               <option value="Salad">Salad</option>
               <option value="Rolls">Rolls</option>
               <option value="Deserts">Deserts</option>
@@ -105,15 +131,24 @@ const Add = ({url}) => {
             <input
               onChange={onChangeHandler}
               value={data.price}
-              type="Number"
+              type="number"
               name="price"
-              placeholder="$"
+              placeholder="RWF"
+              required
             />
           </div>
         </div>
-        <button type="submit" className="add-button">
-          ADD
+
+        <button type="submit" className="add-button" disabled={loading}>
+          {loading ? (
+            <>
+              <span className="add-btn-loader"></span>
+            </>
+          ) : (
+            'ADD'
+          )}
         </button>
+        {error && <p className="error-message">{error}</p>}
       </form>
     </div>
   );

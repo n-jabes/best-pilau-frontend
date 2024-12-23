@@ -14,20 +14,29 @@ const PlaceOrder = () => {
     lastName: '',
     email: '',
     street: '',
-    city: 'Kigali',
-    state: 'Kigali City',
+    district: '',
+    province: 'Kigali City',
     zipcode: '00000',
     country: 'Rwanda',
     phone: '',
   });
   const [showPaymentOptions, setShowPaymentOptions] = useState(false);
   const [showPayWithMomo, setShowPayWithMomo] = useState(false);
+  const [error, setError] = useState('');
 
-  const onChangeHandler = (event) => {
-    const name = event.target.name;
-    const value = event.target.value;
+  const onChangeHandler = (e) => {
+    const { name, value } = e.target;
 
-    setData((data) => ({ ...data, [name]: value }));
+    // Update the state with the current input value
+    setData((prev) => ({ ...prev, [name]: value }));
+
+    // Validate the input for the phone number format
+    const phoneRegex = /^\+250\d{9}$/;
+    if (name==='phone' && !phoneRegex.test(value)) {
+      setError('Phone number must start with +250 and have 9 digits after it.');
+    } else {
+      setError('');
+    }
   };
 
   const placeOrder = async (event) => {
@@ -45,7 +54,7 @@ const PlaceOrder = () => {
     let orderData = {
       address: data,
       items: orderItems,
-      amount: getTotalCartAmount() + 2,
+      amount: getTotalCartAmount() + 0,
     };
 
     //this redirects the user to the stripe payment page. We will implement our payment method.
@@ -80,7 +89,7 @@ const PlaceOrder = () => {
   return (
     <>
       {showPayWithMomo && (
-        <PaymentPopup setShowPayWithMomo={setShowPayWithMomo} />
+        <PaymentPopup deliveryData={data} amount={getTotalCartAmount()} setShowPayWithMomo={setShowPayWithMomo} />
       )}
       <form className="place-order" onSubmit={handleProceedTopayment}>
         <div className="place-order-left">
@@ -121,19 +130,19 @@ const PlaceOrder = () => {
           />
           <div className="multi-fields">
             <input
-              name="city"
+              name="district"
               onChange={onChangeHandler}
-              value={data.city}
+              value={data.district}
               type="text"
-              placeholder="City"
-              readOnly
+              placeholder="District"
+              
             />
             <input
-              name="state"
+              name="province"
               onChange={onChangeHandler}
-              value={data.state}
+              value={data.province}
               type="text"
-              placeholder="State"
+              placeholder="Province"
               readOnly
             />
           </div>
@@ -155,14 +164,19 @@ const PlaceOrder = () => {
               readOnly
             />
           </div>
-          <input
-            name="phone"
-            onChange={onChangeHandler}
-            value={data.phone}
-            type="text"
-            placeholder="Phone"
-            required
-          />
+          <div>
+            <input
+              name="phone"
+              onChange={onChangeHandler}
+              value={data.phone}
+              type="text"
+              placeholder="Phone (+250)"
+              required
+            />
+            {error && (
+              <p style={{ color: 'red', fontSize: '0.875rem' }}>{error}</p>
+            )}
+          </div>
         </div>
 
         <div className="place-order-right">
@@ -175,13 +189,13 @@ const PlaceOrder = () => {
               </div>
               <div className="cart-total-details">
                 <p>Delivery Fee</p>
-                <p>${getTotalCartAmount() === 0 ? 0 : 2}</p>
+                <p>${getTotalCartAmount() === 0 ? 0 : 0}</p>
               </div>
               <hr />
               <div className="cart-total-details">
                 <b>Total</b>
                 <b>
-                  ${getTotalCartAmount() === 0 ? 0 : getTotalCartAmount() + 2}
+                  ${getTotalCartAmount() === 0 ? 0 : getTotalCartAmount() + 0}
                 </b>
               </div>
             </div>
