@@ -1,0 +1,59 @@
+.payment-popup {
+  position: fixed;
+  width: 80%;
+  z-index: 1;
+  background-color: #00000090;
+  height: 80%;
+  display: grid;
+}
+
+.payment-popup-container {
+  place-self: center;
+  width: max(23vw, 330px);
+  color: #808080;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 25px 30px;
+  border-radius: 8px;
+  font-size: 14px;
+  animation: fadeIn 0.5s;
+}
+
+.payment-popup-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #000;
+}
+
+.payment-popup-title img {
+  width: 25px;
+  cursor: pointer;
+  transition: 0.5s;
+  padding: 5px;
+}
+
+.payment-popup-title img:hover {
+  border: 1px solid #808080;
+  border-radius: 50%;
+}
+
+@media (max-width: 500px) {
+  .payment-popup {
+    position: fixed;
+    width: 80%;
+    height: 80%;
+  }
+
+  .payment-popup-container {
+    width: 90%;
+    gap: 15px;
+    padding: 15px 20px;
+  }
+
+  .payment-popup-title {
+    font-size: 12px;
+  }
+}

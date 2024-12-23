@@ -26,26 +26,71 @@
   outline-color: tomato;
 }
 
-.place-order-left .multi-fields{
-    display: flex;gap: 10px;
+.place-order-left .multi-fields {
+  display: flex;
+  gap: 10px;
 }
 
-.place-order-right{
+.place-order-right {
+  width: 100%;
+  max-width: max(40%, 500px);
+}
+
+.place-order-right .cart-total button {
+  margin-top: 30px;
+  /* background: green; */
+}
+
+.place-order-right .payment-options {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: max-content;
+  padding: 20px;
+  border: 1px solid tomato;
+  margin-top: 10px;
+}
+
+.place-order-right .payment-options .momo {
+  width: 90px;
+  cursor: pointer;
+}
+
+.place-order-right .payment-options .momo:hover {
+  opacity: 0.9;
+}
+
+.place-order-right .payment-options button {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 10px;
+  /* border: 1px solid tomato; */
+  background-color: rgba(100, 100, 100, 0.568);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.place-order-right .payment-options button img {
+  width: 100%;
+}
+
+.place-order-right .payment-options button:hover {
+  opacity: 0.9;
+}
+
+@media (max-width: 750px) {
+  .place-order {
+    flex-direction: column;
     width: 100%;
-    max-width: max(40%,500px);
-}
+  }
 
-.place-order .cart-total button{
-    margin-top: 30px;
-}
-
-@media(max-width: 750px){
-    .place-order{
-        flex-direction: column;
-        width: 100%;
-    }
-
-    .place-order-left{
-        width: 100%;
-    }
+  .place-order-left {
+    width: 100%;
+  }
 }

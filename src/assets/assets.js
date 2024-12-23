@@ -66,6 +66,8 @@ import menu_icon from './menu_icon.png';
 import order_icon from './order_icon.png';
 import upload_area from './upload_area.png';
 import dashboard_icon from './dashboard_icon.png';
+import card_icon from './card_icon.png';
+import momo_icon from './momo_icon.png';
 
 export const assets = {
   logo,
@@ -93,7 +95,9 @@ export const assets = {
   upload_area,
   dashboard_icon,
   profile_image,
-  menu_icon
+  menu_icon,
+  card_icon,
+  momo_icon,
 };
 
 export const menu_list = [
